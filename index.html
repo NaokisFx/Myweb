@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <link rel="shortcut icon" href="assets/images/logo.png" type="image/png">
+  <link rel="shortcut icon" href="assets/images/logo-ajolote.png" type="image/png">
   <meta name="description" content="Harlex_Dev — desarrollo web, servidores y soluciones digitales con acabado premium.">
   <meta name="theme-color" content="#0a0a0a">
   <title>Harlex_Dev — Desarrollo Web & Servidores</title>
@@ -71,7 +71,7 @@
     .pre-inner{ position:relative; z-index:2; text-align:center; animation:preFloat 2s ease-in-out infinite; }
     @keyframes preFloat{ 50%{ transform:translateY(-9px); } }
     .pre-logo{
-      width:110px; height:110px; border-radius:50%; padding:5px; object-fit:contain;
+      width:112px; height:112px; border-radius:50%; padding:4px; object-fit:contain;
       background:#fff; border:2px solid var(--gold-2);
       box-shadow:0 0 45px rgba(232,200,106,.55);
       animation:preSpinGlow 3s ease-in-out infinite;
@@ -145,7 +145,7 @@
 
     /* logo del menú */
     .brand-badge{
-      position:relative; display:inline-flex; width:48px; height:48px;
+      position:relative; display:inline-flex; width:50px; height:50px;
       border-radius:14px; padding:3px; background:#fff;
       border:1px solid var(--gold-2);
       box-shadow:0 0 18px rgba(232,200,106,.45);
@@ -210,26 +210,27 @@
     .hero-badge .dot{ width:8px; height:8px; border-radius:50%; background:#5cff9d; box-shadow:0 0 12px #5cff9d; animation:blink 1.5s ease-in-out infinite; }
     @keyframes blink{ 50%{ opacity:.25; transform:scale(.7); } }
 
-    /* ===== MARCO DE FOTO (a prueba de todo) ===== */
+    /* ===== MARCO DE FOTO (solo el borde gira) ===== */
     .photo-glow{
-      position:relative; padding:2px; border-radius:20px; width:100%;
-      background:conic-gradient(from 0deg,transparent,var(--gold-2),var(--violet),transparent 55%);
-      animation:spin 7s linear infinite, floatY 6s ease-in-out infinite;
+      position:relative; width:100%; max-width:320px; margin:0 auto;
+      border-radius:24px;
+      animation:floatY 6s ease-in-out infinite;
       box-shadow:0 26px 70px rgba(232,200,106,.28);
     }
+    .photo-glow::before{
+      content:""; position:absolute; inset:-3px; border-radius:26px; z-index:0;
+      background:conic-gradient(from 0deg,transparent,var(--gold-2),var(--violet),transparent 55%);
+      animation:spin 7s linear infinite;
+    }
+    .photo-glow::after{
+      content:""; position:absolute; inset:0; border-radius:24px; background:#0a0a0a; z-index:1;
+    }
     .photo-frame{
-      position:relative; width:100%; aspect-ratio:1/1; border-radius:18px; overflow:hidden;
-      background:radial-gradient(circle at 50% 40%,#2a2210,#0a0a0a 80%);
-      display:block;
+      position:relative; z-index:2; width:100%; aspect-ratio:1/1;
+      border-radius:22px; overflow:hidden; display:block;
+      background:radial-gradient(circle at 50% 45%,#fff,#efe6cd 92%);
     }
-    .photo-frame img{ width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
-    .photo-frame.is-logo{ background:radial-gradient(circle at 50% 45%,#fff,#efe6cd 90%); }
-    .photo-frame.is-logo img{ object-fit:contain; padding:6%; }
-    .photo-frame::after{
-      content:""; position:absolute; inset:0; pointer-events:none;
-      background:linear-gradient(140deg,rgba(232,200,106,.22),transparent 45%,rgba(0,0,0,.4));
-      mix-blend-mode:overlay;
-    }
+    .photo-frame img{ width:100%; height:100%; object-fit:contain; padding:4%; display:block; }
     @keyframes floatY{ 50%{ transform:translateY(-14px); } }
     @keyframes spin{ to{ transform:rotate(360deg); } }
 
@@ -288,23 +289,21 @@
     .g-tile{
       position:relative; overflow:hidden; border-radius:14px;
       border:1px solid rgba(232,200,106,.32); aspect-ratio:1/1;
-      background:radial-gradient(circle at 50% 40%,#2a2210,#0a0a0a 80%);
+      background:radial-gradient(circle at 50% 45%,#fff,#efe6cd 92%);
       transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s;
     }
     .g-tile:nth-child(1){ animation:floatY 6s ease-in-out infinite; }
     .g-tile:nth-child(2){ animation:floatY 6s ease-in-out .7s infinite; }
     .g-tile:nth-child(3){ animation:floatY 6s ease-in-out 1.4s infinite; }
     .g-tile:nth-child(4){ animation:floatY 6s ease-in-out 2.1s infinite; }
-    .g-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .5s; filter:saturate(.9) contrast(1.05); }
-    .g-tile.is-logo{ background:radial-gradient(circle at 50% 45%,#fff,#efe6cd 90%); }
-    .g-tile.is-logo img{ object-fit:contain; padding:9%; }
-    .g-tile::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%); opacity:.7; transition:opacity .4s; }
+    .g-tile img{ width:100%; height:100%; object-fit:contain; padding:8%; transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .5s; filter:saturate(.95) contrast(1.05); }
+    .g-tile::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%); opacity:.55; transition:opacity .4s; pointer-events:none; }
     .g-tile:hover{ transform:translateY(-8px) scale(1.02); box-shadow:0 24px 54px rgba(232,200,106,.34); border-color:var(--gold-2); animation-play-state:paused; }
-    .g-tile:hover img{ transform:scale(1.14) rotate(1.5deg); filter:saturate(1.25) contrast(1.1); }
+    .g-tile:hover img{ transform:scale(1.12) rotate(1.5deg); filter:saturate(1.25) contrast(1.1); }
     .g-cap{
       position:absolute; z-index:2; bottom:12px; left:14px; right:14px;
       font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
-      color:var(--gold-1); font-weight:700;
+      color:var(--gold-1); font-weight:700; text-shadow:0 2px 8px #000;
       opacity:0; transform:translateY(12px); transition:.4s;
     }
     .g-tile:hover .g-cap{ opacity:1; transform:none; }
@@ -400,7 +399,7 @@
   <div class="curtain top"></div>
   <div class="curtain bot"></div>
   <div class="pre-inner">
-    <img src="assets/images/logo.png" alt="Harlex_Dev" class="pre-logo">
+    <img src="assets/images/logo-ajolote.png" alt="Harlex_Dev" class="pre-logo">
     <div class="pre-name">HARLEX_DEV</div>
     <div class="pre-bar"><span></span></div>
   </div>
@@ -417,7 +416,7 @@
       <div class="navbar-brand">
         <span class="navbar-logo">
           <a href="#header01-1" class="brand-badge">
-            <img src="assets/images/logo.png" alt="Harlex_Dev">
+            <img src="assets/images/logo-ajolote.png" alt="Harlex_Dev">
           </a>
         </span>
         <span class="navbar-caption-wrap"><a class="navbar-caption text-white text-primary display-5" href="#header01-1">Harlex_Dev</a></span>
@@ -494,7 +493,7 @@
       <div class="col-12 col-md-12 col-lg-4 image-wrapper mt-4 mt-lg-0">
         <div class="photo-glow">
           <div class="photo-frame">
-            <img src="assets/images/alex.png" alt="Alex, desarrollador" loading="eager">
+            <img src="assets/images/alex-foto.png" alt="Alex, desarrollador" loading="eager">
           </div>
         </div>
       </div>
@@ -546,8 +545,8 @@
       </div>
       <div class="col-12 col-md-12 my-auto col-lg-4 image-wrapper mt-4 mt-lg-0">
         <div class="photo-glow">
-          <div class="photo-frame is-logo">
-            <img src="assets/images/logo.png" alt="Mascota de Harlex_Dev" loading="lazy">
+          <div class="photo-frame">
+            <img src="assets/images/logo-ajolote.png" alt="Mascota de Harlex_Dev" loading="lazy">
           </div>
         </div>
       </div>
@@ -604,10 +603,10 @@
       </div>
     </div>
     <div class="gallery-grid reveal" data-d="2">
-      <div class="g-tile"><img src="assets/images/alex.png" alt="Retrato de Alex" loading="lazy"><span class="g-cap">Yo</span></div>
-      <div class="g-tile is-logo"><img src="assets/images/logo.png" alt="Mascota ajolote" loading="lazy"><span class="g-cap">Mascota</span></div>
-      <div class="g-tile"><img src="assets/images/alex.png" alt="Retrato de Alex" loading="lazy" style="object-position:center 12%;"><span class="g-cap">Retrato</span></div>
-      <div class="g-tile is-logo"><img src="assets/images/logo.png" alt="Logo Harlex_Dev" loading="lazy" style="transform:scale(1.1);"><span class="g-cap">Logo</span></div>
+      <div class="g-tile"><img src="assets/images/alex-foto.png" alt="Retrato de Alex" loading="lazy"><span class="g-cap">Yo</span></div>
+      <div class="g-tile"><img src="assets/images/logo-ajolote.png" alt="Mascota ajolote" loading="lazy"><span class="g-cap">Mascota</span></div>
+      <div class="g-tile"><img src="assets/images/alex-foto.png" alt="Retrato de Alex" loading="lazy"><span class="g-cap">Retrato</span></div>
+      <div class="g-tile"><img src="assets/images/logo-ajolote.png" alt="Logo Harlex_Dev" loading="lazy"><span class="g-cap">Logo</span></div>
     </div>
   </div>
 </section>
@@ -898,8 +897,7 @@
 
   /* CUENTA ATRÁS */
   function nextNewYear(){
-    var now = new Date(), y = now.getFullYear();
-    if(now.getMonth()===0 && now.getDate()===1) return new Date(y+1,0,1);
+    var y = new Date().getFullYear();
     return new Date(y+1,0,1);
   }
   var target = nextNewYear();
